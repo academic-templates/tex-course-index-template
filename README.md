@@ -2,6 +2,14 @@
 
 [**See examples for SANS courses here !**](https://github.com/academic-templates/tex-course-index-template/tree/main/examples)
 
+> :bulb: **Prefer not to edit `\indexentry` lines by hand?** Use [**Course Index**](https://github.com/dhondta/course-index), a desktop application (with a terminal version) that edits the `.idx` file of this template, applies its conventions for you, checks the index while you type and compiles it to PDF:
+>
+> ```sh
+> $ pip install course-index
+> $ course-index --init mycourse/   # copy this template and start a new index
+> $ course-index mycourse/main.idx  # edit it in a window (or in the terminal with --tui)
+> ```
+
 ## :information_source: Introduction
 
 The goal of this template is to provide a way to write very condensed indexes typically for courses with multiple books. It takes advantage of [LaTeX indexing](https://en.wikibooks.org/wiki/LaTeX/Indexing) by using a `.idx` file for organizing the index entries. The way this template can be used is by directly editing the `.idx` file.
@@ -23,6 +31,8 @@ The template is structured in the following way:
 - [`lib`](https://github.com/academic-templates/tex-course-index-template/blob/main/src/lib): This folder contains the images called in [`main.tex`](https://github.com/academic-templates/tex-course-index-template/blob/main/src/main.tex) and for use in [`main.idx`](https://github.com/academic-templates/tex-course-index-template/blob/main/src/main.idx) (useful e.g. for mentioning that a tool is only for linux ; then use the `\linux` command in the `\indexentry`).
 
 ## :gear: Compilation
+
+<b>With [Course Index](https://github.com/dhondta/course-index), press `F5` in the editor or run `course-index main.idx --pdf` to compile from your terminal (requires `makeindex` and `pdflatex`).</b>
 
 <b>See [this fork](https://github.com/colai2zo/tex-course-index-template) for a compilation script (see [`src/compile.sh`](https://raw.githubusercontent.com/colai2zo/tex-course-index-template/main/src/compile.sh)) if you want to compile from your terminal.</b>
 
@@ -52,6 +62,8 @@ NB: Do not forget to edit [`data.tex`](https://github.com/academic-templates/tex
 > **Important**: It could happen that Texmaker is configured to remove temporary files while exiting, including `main.idx`. That's why the *Quick Build* herebefore includes `cp %.idx %.idx.bak` to backup this file and not to loose hours of work adding index entries. If removal still occurred, simply restore `main.idx.bak` to `main.idx`. Note that, consequently, the **backup is not made if you do not build the document**. So, **mind clicking regularly on the *Quick Build* button** !
 
 ## :bookmark_tabs: Making your index
+
+<b>[Course Index](https://github.com/dhondta/course-index) lets you add entries by typing the term, the book and the page: it handles the `|book{N}` suffixes, the sort keys, the sections and the icon shortcuts described below, and reports problems (missing book, duplicates, malformed lines, ...) with `course-index main.idx --check`.</b>
 
 <b>See [this fork](https://github.com/colai2zo/tex-course-index-template) for a script (see [`src/add_entry.sh`](https://raw.githubusercontent.com/colai2zo/tex-course-index-template/main/src/add_entry.sh)) to add new entries from your terminal.</b>
 
@@ -161,6 +173,7 @@ For convenience, multiple shorcuts are predefined in [`main.tex`](https://github
 
 You may also like these:
 
+- [Course Index](https://github.com/dhondta/course-index): A GUI and TUI for editing the index of your course with this template and compiling it to PDF.
 - [TeX Book Template](https://github.com/academic-templates/tex-book-template): A template for writing a nice book with LaTeX.
 - [TeX Cheat Sheet Template](https://github.com/academic-templates/tex-cheat-sheet-template): A template for creating a nice cheat sheet with LaTeX.
 - [TeX Master Thesis Template](https://github.com/academic-templates/tex-master-thesis-template): A template for writing a nice master thesis dissertation with LaTeX.
